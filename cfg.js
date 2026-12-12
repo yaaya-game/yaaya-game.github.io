@@ -1,1 +1,1 @@
-window.YA_CFG={fb:{"apiKey": "AIzaSyDLhU7Gkumx6mV8hBKovQbvB0UslpbBhFA", "authDomain": "yaaya-game.firebaseapp.com", "databaseURL": "https://yaaya-game-default-rtdb.europe-west1.firebasedatabase.app", "projectId": "yaaya-game", "appId": "1:115776695055:web:9ede32d47c7ed5eefeac7a"}};
+window.YA_CFG={fb:{"apiKey": "AIzaSyCcLcPf36XMcCKf35F3YTlEGm6NQDonu4o", "authDomain": "yaay-3d.firebaseapp.com", "projectId": "yaay-3d", "appId": "1:547324472302:web:cb31992d47831e3081bcff", "databaseURL": "https://yaay-3d-default-rtdb.europe-west1.firebasedatabase.app"}};
