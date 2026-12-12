@@ -1,0 +1,1 @@
+window.YA_CFG={fb:{"apiKey": "AIzaSyDLhU7Gkumx6mV8hBKovQbvB0UslpbBhFA", "authDomain": "yaaya-game.firebaseapp.com", "databaseURL": "https://yaaya-game-default-rtdb.europe-west1.firebasedatabase.app", "projectId": "yaaya-game", "appId": "1:115776695055:web:9ede32d47c7ed5eefeac7a"}};

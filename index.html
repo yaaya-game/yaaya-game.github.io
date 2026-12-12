@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="robots" content="noindex"><title>يعيا — النسخة المجسّمة</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0d12;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+#c{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;display:block;background:#0b0d12;outline:none}
+#ldh{font-size:13px;color:#7d768f;margin-top:2px;text-align:center}#bar{position:relative}#bar:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(244,197,66,.35),transparent);animation:ldsh 1.4s linear infinite}@keyframes ldsh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#ld{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4c542;font-weight:700;font-size:34px;gap:16px;z-index:2}
+#bar{width:min(70vw,420px);height:10px;background:#222838;border-radius:6px;overflow:hidden;direction:ltr}#fill{height:100%;width:0;background:#f4c542}#pc{font-size:15px;color:#9aa3b5;font-weight:400}
+#rot{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:#0b0d12;color:#fff;font-weight:700;font-size:22px;align-items:center;justify-content:center;text-align:center;z-index:9}
+#menu{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:4;align-items:center;justify-content:center;background:rgba(8,6,20,.72)}
+.box{width:min(92vw,560px);max-height:98vh;display:flex;flex-direction:column;gap:9px;text-align:center}
+.box h1{margin:0;color:#f4c542;font-size:clamp(30px,9vh,62px);line-height:1.05;font-weight:900;text-shadow:0 4px 0 #1a1030}
+#nm{font:700 19px inherit;font-family:inherit;padding:10px 14px;border-radius:12px;border:2px solid #3a2d5c;background:#15102a;color:#fff;text-align:center;outline:none;-webkit-user-select:text;user-select:text}
+#nm:focus{border-color:#f4c542}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.modes button{font-family:inherit;font-weight:800;font-size:21px;padding:10px 8px;border-radius:14px;border:2px solid #3a2d5c;background:#211a38;color:#fff;cursor:pointer;touch-action:manipulation}
+.modes button small{display:block;font-weight:400;font-size:12.5px;color:#b9b2d6;margin-top:2px}
+.modes button.main{grid-column:1/3;background:#f4c542;color:#2a1606;border-color:#f4c542}.modes button.main small{color:#5a3a10}
+.modes button.wide{grid-column:1/3}.lnk{background:none;border:0;color:#9a92bd;font:600 14px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:4px}.modes button:disabled{opacity:.45;cursor:default}
+#mb{display:none;position:fixed;left:calc(6px + env(safe-area-inset-left,0px));top:calc(6px + env(safe-area-inset-top,0px));z-index:3;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(21,16,42,.45);color:rgba(255,255,255,.8);font-size:16px;line-height:30px;opacity:.6;touch-action:manipulation}#mb:active{opacity:1}
+#ld{gap:min(14px,2vh)!important;background:radial-gradient(ellipse at 50% 42%,#1a1410 0%,#07080b 62%,#000 100%)}
+#ld>.cine{position:relative;width:min(38vh,56vw);height:min(38vh,56vw);margin-bottom:1vh}
+#ld svg{position:absolute;inset:-6%;width:112%;height:112%;transform:rotate(-90deg)}
+#ld circle{fill:none;stroke:#f4c542;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:302;stroke-dashoffset:302;animation:ring 1.5s .25s cubic-bezier(.6,0,.2,1) forwards;filter:drop-shadow(0 0 6px rgba(244,197,66,.8))}
+#ld .ph{position:absolute;inset:0;border-radius:50%;background:url(dev.jpg) center/cover;opacity:0;transform:scale(1.35);filter:blur(14px) brightness(.4);animation:ph 1.6s .9s cubic-bezier(.2,.7,.2,1) forwards;overflow:hidden}
+#ld .ph:after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgba(255,236,180,.55) 50%,transparent 60%);transform:translateX(-120%);animation:sweep 1.1s 2.3s ease-in-out forwards}
+#ld .dev{display:flex;gap:2px;direction:ltr;font:900 clamp(22px,5.5vh,40px)/1 system-ui,"Segoe UI",sans-serif;color:#fff;letter-spacing:.06em}
+#ld .dev span{opacity:0;transform:translateY(14px);animation:up .45s forwards}
+#ld .lbl{font-size:clamp(12px,2.3vh,16px);color:#b8a77a;font-weight:600;letter-spacing:.2em;opacity:0;animation:fade .6s 2.4s forwards}
+#ld .ttl{font-size:clamp(28px,8.5vh,66px);line-height:1.1;color:#f4c542;font-weight:900;text-shadow:0 4px 0 #1a1030,0 0 26px rgba(244,197,66,.45);opacity:0;transform:scale(2.2);animation:pop .7s 3.3s cubic-bezier(.2,1.6,.4,1) forwards}
+#ld #bar,#ld #pc{opacity:0;animation:fade .5s 3.7s forwards}
+@keyframes ring{to{stroke-dashoffset:0}}@keyframes ph{to{opacity:1;transform:scale(1);filter:none}}@keyframes sweep{to{transform:translateX(120%)}}
+@keyframes up{to{opacity:1;transform:none}}@keyframes fade{to{opacity:1}}@keyframes pop{to{opacity:1;transform:none}}
+#ld .lbl,#ld .dev,#ld .ttl{display:none}#ld #bar,#ld #pc{animation-delay:2.4s}
+#rg{display:none;position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:7;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid rgba(244,197,66,.6);background:rgba(21,16,42,.78);color:#f4c542;font-size:22px;line-height:40px;text-align:center;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rt{display:none;position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:calc(62px + env(safe-area-inset-right,0px));z-index:7;max-width:min(60vw,420px);padding:8px 14px;border-radius:18px;background:rgba(21,16,42,.8);border:1px solid rgba(244,197,66,.4);color:#f4c542;font:800 14px system-ui,"Segoe UI",Tahoma,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;direction:rtl}
+body.rfull #rot{display:none!important}
+/* الجوال بالطول: النزال فوق بعرض الشاشة، وتحته أزرار كبيرة (أو لوحة الغرفة)، والاختيار والخزانة ياخذون الشاشة كلها */
+body.port #c{top:env(safe-area-inset-top,0px);height:56.25vw}
+body.port.usel #c{top:0;height:100vh;height:100dvh}
+#pp{display:none;position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 56.25vw);bottom:0;z-index:3;direction:ltr;align-items:flex-end;justify-content:space-between;box-sizing:border-box;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(#141028,#0b0d12 40%);touch-action:none}
+body.port.upad #pp{display:flex}
+#pp button{font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:none;cursor:pointer;padding:0;border-radius:50%;transition:transform .05s,filter .05s}
+#pp button.on{transform:scale(.92);filter:brightness(1.45)}
+#pp .dp{position:relative;width:min(46vw,240px);height:min(46vw,240px);flex:none}
+#pp .dp button{position:absolute;width:34%;height:34%;background:#251d45;border:2px solid #4a3a7a;color:#fff6e0;font-size:clamp(20px,6vw,30px)}
+#pp .hp{position:absolute;top:10px;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));direction:rtl;text-align:center;color:#cfc6ff;font-size:clamp(12px,3.6vw,16px);line-height:1.7;pointer-events:none}#pp .hp b{color:#f4c542}
+#pp .dp .b{left:0;top:0;width:34%;height:34%;background:#123a3a;border-color:#2fa89a;color:#9ff5e8;font-weight:900;font-size:clamp(15px,4.6vw,22px)}#pp .ab .s.rdy{animation:spg .5s infinite alternate;box-shadow:0 0 22px 6px rgba(244,197,66,.85);background:#c9902a;color:#2a1606}#pp .ab .s.kill{animation:spg .35s infinite alternate;box-shadow:0 0 26px 8px rgba(255,70,50,.9);background:#c8281c;color:#fff}@keyframes spg{from{filter:brightness(1)}to{filter:brightness(1.6)}}
+#pp .dp .u{left:33%;top:0}#pp .dp .l{left:0;top:33%}#pp .dp .r{right:0;top:33%}#pp .dp .d{left:33%;bottom:0}
+#pp .ab{display:grid;grid-template-columns:1fr 1fr;gap:min(3vw,14px);width:min(47vw,250px);flex:none}
+#pp .ab button{aspect-ratio:1;width:100%;font-weight:900;font-size:clamp(16px,5vw,24px);border:2.5px solid}
+#pp .ab .p{background:#5c1c1c;border-color:#b5413a;color:#fff0ea}#pp .ab .g{background:#14334d;border-color:#2f7aa8;color:#9fdcff}#pp .ab .s{background:#46320c;border-color:#c9a23a;color:#f4c542}
+/* المغامرة: اختيار الصعوبة، وخط السير (١٥ مهمة وبعدها يعيا) يطلع قبل كل نزال */
+#advp{display:flex;flex-direction:column;gap:9px}#advp[hidden]{display:none}
+#advp .at{color:#f4c542;font-weight:900;font-size:19px}
+#advp .ad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+#advp button{font-family:inherit;font-weight:900;font-size:22px;padding:12px 6px;border-radius:14px;border:2px solid;cursor:pointer;touch-action:manipulation;color:#fff}
+#advp button small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}
+#advp .e{background:#123a26;border-color:#2fa36a}#advp .m{background:#3d2f0c;border-color:#c9a23a}#advp .h{background:#4a1515;border-color:#c0443b}
+#advp .ac{background:#f4c542;border-color:#f4c542;color:#2a1606;font-size:19px}
+#advp .lnk{border:0;font-size:14px;color:#9a92bd;padding:4px}
+#advp button small{line-height:1.45;font-size:11.5px}#advp .an{font-size:12.5px;color:#b9b2d6}
+#path{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(2.4vh,16px);background:radial-gradient(ellipse at 50% 40%,rgba(40,26,70,.94),rgba(6,5,14,.97));color:#fff;padding:max(14px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px));box-sizing:border-box;direction:rtl;cursor:pointer;animation:pin .35s ease-out}
+#path[hidden]{display:none}@keyframes pin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+#path .pt{font-weight:900;font-size:clamp(22px,5vh,40px);color:#f4c542;text-shadow:0 3px 0 #1a1030;text-align:center}
+#path .pm{font-weight:700;font-size:clamp(14px,2.8vh,20px);color:#e9e2ff;text-align:center;max-width:92vw}
+#path .pg{display:grid;grid-template-columns:repeat(8,auto);gap:min(4vh,26px) min(2vw,16px);align-items:center;justify-content:center}
+body.port #path .pg{grid-template-columns:repeat(4,auto)}
+#path .nd{position:relative;width:min(9vw,13vh,70px);height:min(9vw,13vh,70px);border-radius:50%;background:#1d1636 center/cover no-repeat;border:3px solid #4a3a7a;box-sizing:border-box}
+body.port #path .nd{width:min(18vw,64px);height:min(18vw,64px)}
+#path .nd b{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font-size:11px;background:#15102a;border:1px solid #4a3a7a;border-radius:8px;padding:0 5px;color:#cfc6ef}
+#path .nd.dn{opacity:.5;border-color:#2fa36a}#path .nd.dn:after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:150%;font-weight:900;color:#5ff0a4;text-shadow:0 2px 4px #000}
+#path .nd.cu{border-color:#f4c542;box-shadow:0 0 0 4px rgba(244,197,66,.35),0 0 22px rgba(244,197,66,.8);transform:scale(1.18);animation:cur 1s ease-in-out infinite alternate}
+@keyframes cur{to{box-shadow:0 0 0 7px rgba(244,197,66,.2),0 0 34px rgba(244,197,66,.95)}}
+#path .nd.bs{border-color:#c0443b;border-width:4px}#path .nd.bs:before{content:"👑";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:20px}
+#path .ph{font-size:13px;color:#8f86b5}
+</style><script>/* طلب علي: الضغط المتكرر على الأزرار كان يسوي زوم بالمتصفح ويطلعه — نمنع الزوم بالنقرتين والقرصة */(function(){var lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-lt<350&&e.cancelable)e.preventDefault();lt=n},{passive:false});['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false})})()</script></head>
+<body><canvas id="c" tabindex="-1"></canvas>
+<div id="ld"><div class="cine"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/></svg><div class="ph"></div></div><div class="lbl">تطوير</div><div class="dev"><span style="animation-delay:1.75s">@</span><span style="animation-delay:1.84s">Y</span><span style="animation-delay:1.93s">2</span><span style="animation-delay:2.02s">H</span><span style="animation-delay:2.11s">Y</span><span style="animation-delay:2.20s">2</span></div><div class="ttl">يعيا</div><div id="bar"><div id="fill"></div></div><div id="pc">جاري التحميل…</div><div id="ldh">أول مرة ياخذ التحميل شوي… المرات الجاية أسرع</div></div>
+<div id="menu"><div class="box"><h1>يعيا</h1>
+<input id="nm" maxlength="14" placeholder="اكتب اسمك" autocomplete="off" enterkeyhint="done">
+<div class="modes">
+<button class="main" data-m="adv">مغامرة<small>١٥ مهمة… وبعدها يعيا</small></button>
+<button data-m="quick">نزال سريع<small>نزال واحد ضد الجهاز</small></button>
+<button data-m="practice">تدريب<small>جرّب الحركات براحتك</small></button>
+<button class="wide" id="bRoom">اللعب مع المتابعين<small>ادخل الغرفة بالكود أو الباركود</small></button>
+</div><div id="advp" hidden><div class="at">المغامرة: ١٥ مهمة وبعدها يعيا</div><button id="advC" class="ac" hidden></button><div class="ad"><button data-d="0" class="e">سهل<small>الخصوم أبطأ وضربتهم أخف<br>لكمة ورفسة بس<br>يعيا دمه أقل</small></button><button data-d="1" class="m">متوسط<small>يصدّون ويهجمون أكثر<br>خاصة وضرب من تحت<br>المسكة والقاضية من المهمة ٩</small></button><button data-d="2" class="h">صعب<small>سريعين وضربتهم أقوى<br>مسكة وقاضية وصدّ<br>يعيا بكامل قوته</small></button></div><div class="an">كل مهمة أصعب من اللي قبلها، وتختار المستوى مرة وحدة بالبداية</div><button id="advB" class="lnk">↩ رجوع</button></div><button id="bHost" class="lnk">صاحب بث؟ افتح غرفة لمتابعينك</button><div>
+</div></div></div>
+<button id="mb" aria-label="القائمة">☰</button>
+<iframe id="rf" title="غرفة البث" allowtransparency="true" style="display:none;position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:6;background:transparent;color-scheme:normal"></iframe>
+<div id="sa" style="position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)"></div>
+<button id="rg" aria-label="لوحة الغرفة">⚙</button><div id="rt"></div>
+<div id="path" hidden><div class="pt"></div><div class="pm"></div><div class="pg"></div><div class="ph">المس للمتابعة</div></div>
+<div id="pp"><div class="hp"><b>صد:</b> اضغطه قبل ضربة الخصم بلحظة = صدّة مثالية تكسر توازنه<br><b>مسكة:</b> جنب الخصم تمسكه · جنب النعال أو القارورة تشيلها<br><b>لكمة أو مسكة</b> وبيدك غرض = ترميه عليه<br><b>خاصة:</b> لما تنوّر ذهبي · <b>قاضية:</b> لما تحمرّ<br>الأكل اللي يرميه الجمهور يرجّع دمك</div><div class="dp"><button class="u" data-k="j">▲</button><button class="l" data-k="l">◀</button><button class="r" data-k="r">▶</button><button class="d" data-k="d">▼</button><button class="b" data-k="b">صد</button></div><div class="ab"><button class="g" data-k="g">مسكة</button><button class="s" data-k="s">خاصة</button><button class="p" data-k="p">لكمة</button><button class="p" data-k="k">رفسة</button></div></div>
+<div id="rot">لفّ الجوال بالعرض</div>
+<script>if(/[?&]host\b/.test(location.search))document.write('<script src="cfg.js"><\/script><script src="fb/firebase-app-compat.js"><\/script><script src="fb/firebase-auth-compat.js"><\/script><script src="fb/firebase-database-compat.js"><\/script><script src="net.js"><\/script><script src="qr.js"><\/script><script src="host.js"><\/script>')</script>
+<script>window.YA_CDN=/\.github\.io$/.test(location.hostname)||/^(localhost|127\.)/.test(location.hostname)?"":"https://yaaya-game.github.io/";</script><script>document.write('<script src="'+YA_CDN+'Build/web.loader.js?v=e5cae36b66"><\/script>')</script><script>
+setTimeout(function(){window.yaIntroDone=true;if(window.yaAfterIntro)window.yaAfterIntro()},4400);
+var HOST=/[?&]host\b/.test(location.search);var PICK=/[?&]pick\b/.test(location.search),PR=(location.search.match(/[?&]r=(\d{4})/)||[])[1]||'',PKK=(location.search.match(/[?&]k=([a-z]+)/)||[])[1]||'',pk0=false;document.getElementById('bRoom').onclick=function(){roomOpen('')};document.getElementById('bHost').onclick=function(){location.href='?host'};
+var cv=document.getElementById('c'),menu=document.getElementById('menu'),mb=document.getElementById('mb'),nm=document.getElementById('nm'),U=null;
+try{nm.value=localStorage.getItem('ya_name')||''}catch(e){}
+/* غرفة البث داخل نفس الصفحة: اللعبة تبقى محمّلة، والغرفة فوقها (شاشة كاملة، أو لوحة جنب وقت المشاهدة، أو مخفية وقت اللعب) */
+var RF=document.getElementById('rf'),roomOn=false,roomLast='full',RQ=(location.search.match(/[?&]r=(\d{4})/)||[])[1]||'';
+var rg=document.getElementById('rg'),rt=document.getElementById('rt'),sideOpen=false,rTag='',roomCur='';
+/* وقت المشاهدة: النزال شاشة كاملة، وترس صغير تحت يمين يفتح/يقفل لوحة الغرفة، وجنبه شريط فيه دورك */
+function roomMode(md){roomLast=md==='hide'?roomLast:md;roomCur=md;document.body.classList.toggle('rfull',md==='full');
+if(md==='hide'){RF.style.display='none';rg.style.display='none';rt.style.display='none';mb.style.display='block';return}mb.style.display='none';
+if(md==='side'&&port){rg.style.display='none';rt.style.display='none';RF.style.display='block';RF.style.left='0';RF.style.right='0';RF.style.width='100%';RF.style.top='calc(env(safe-area-inset-top,0px) + 56.25vw)';RF.style.height='calc(100% - env(safe-area-inset-top,0px) - 56.25vw)';return}
+if(md==='side'){var w=Math.max(260,Math.min(380,innerWidth*.34));rg.style.display='block';rg.textContent=sideOpen?'✕':'⚙';rg.style.right=sideOpen?(w+10)+'px':'calc(10px + env(safe-area-inset-right,0px))';rt.style.display=!sideOpen&&rTag?'block':'none';
+if(!sideOpen){RF.style.display='none';return}RF.style.display='block';RF.style.left='auto';RF.style.right='0';RF.style.width=w+'px';RF.style.height='100%';RF.style.top='0';return}
+rg.style.display='none';rt.style.display='none';RF.style.display='block';RF.style.left='0';RF.style.right='auto';RF.style.width='100%';RF.style.height='100%';RF.style.top='0'}
+rg.addEventListener('click',function(){sideOpen=!sideOpen;roomMode('side')});
+function roomOpen(r){roomOn=true;menu.style.display='none';if(!RF.getAttribute('src'))RF.setAttribute('src','room.html?emb=1'+(r?'&r='+r:''));roomMode('full')}
+function roomClose(){roomOn=false;roomCur='';sideOpen=false;rTag='';rg.style.display='none';rt.style.display='none';document.body.classList.remove('rfull');RF.style.display='none';RF.removeAttribute('src');RF.src='about:blank';if(U){U.SendMessage('Yaaya','NetUnwatch','');U.SendMessage('Yaaya','WebMenu','')}showMenu()}
+window.yaRoomCmd=function(c,d){if(!roomOn)return;if(c==='mode')roomMode(d);else if(c==='tag'){rTag=String(d||'');rt.textContent=rTag;if(roomCur==='side')roomMode('side')}else if(c==='menu')roomClose();else if(!U)return;else if(c==='pick'){roomMode('hide');U.SendMessage('Yaaya','WebStart','pick|'+(d.n||'')+'|'+(d.ch||'')+'|'+(d.a||''))}
+else if(c==='watch')U.SendMessage('Yaaya','NetWatch',d);else if(c==='snap')U.SendMessage('Yaaya','NetSnap',d);else if(c==='unwatch')U.SendMessage('Yaaya','NetUnwatch','')};
+window.yaPad=function(v){if(!roomOn)return;try{RF.contentWindow.yaPadIn(v)}catch(e){}};
+addEventListener('resize',function(){if(roomOn&&roomCur==='side')roomMode('side')});
+function sendSafe(){if(!U)return;if(port&&ui!=='sel'){U.SendMessage('Yaaya','WebSafe','0|0|0|0');return}var c=getComputedStyle(document.getElementById('sa')),w=innerWidth||1,h=innerHeight||1;U.SendMessage('Yaaya','WebSafe',[parseFloat(c.paddingLeft)/w,parseFloat(c.paddingRight)/w,parseFloat(c.paddingTop)/h,parseFloat(c.paddingBottom)/h].map(function(x){return (x||0).toFixed(4)}).join('|'))}
+addEventListener('resize',function(){setTimeout(sendSafe,250)});addEventListener('orientationchange',function(){setTimeout(sendSafe,400)});
+/* الجوال بالطول: نعرف الوضع، ونقول للعبة تخفي أزرارها، وأزرار الصفحة ترسل نفس ترميز جوال المتابع */
+var PP=document.getElementById('pp'),port=false,ui='';
+function portCalc(){var p=!HOST&&innerHeight>innerWidth*1.05;if(p!==port){port=p;document.body.classList.toggle('port',p);if(U)U.SendMessage('Yaaya','WebPort',p?'1':'0')}sendSafe();if(roomOn&&roomCur)roomMode(roomCur)}
+window.yaUi=function(s){if(/^sp\d$/.test(s)){var sb=PP.querySelector('.s');if(sb){sb.classList.toggle('rdy',s==='sp1');sb.classList.toggle('kill',s==='sp2');sb.textContent=s==='sp2'?'قاضية':'خاصة'}return}ui=s;['usel','upad','uview','utitle'].forEach(function(c){document.body.classList.toggle(c,c==='u'+s)});sendSafe()};
+var ph={l:0,r:0,d:0,b:0},pc=[0,0,0,0,0],pki={j:0,p:1,k:2,s:3,g:4},plast=-1;
+function padSend(){if(!U)return;var v=(ph.l?1:0)|(ph.r?2:0)|(ph.d?4:0)|(ph.b?8:0);for(var i=0;i<5;i++)v|=(pc[i]&15)<<(4+i*4);if(v===plast)return;plast=v;U.SendMessage('Yaaya','WebPad',String(v))}
+Array.prototype.forEach.call(PP.querySelectorAll('button'),function(b){var k=b.getAttribute('data-k'),held=k==='l'||k==='r'||k==='d'||k==='b';
+function dn(e){e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}b.classList.add('on');if(held)ph[k]=1;else pc[pki[k]]=(pc[pki[k]]+1)&15;if(navigator.vibrate)try{navigator.vibrate(12)}catch(x){}padSend()}
+function up(e){b.classList.remove('on');if(held){ph[k]=0;padSend()}}
+b.addEventListener('pointerdown',dn);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);b.addEventListener('contextmenu',function(e){e.preventDefault()})});
+addEventListener('resize',portCalc);addEventListener('orientationchange',function(){setTimeout(portCalc,250)});
+portCalc();
+function showMenu(){if(PICK){startPick();return}if(roomOn)return;if(RQ&&!roomOn&&!HOST){var r=RQ;RQ='';roomOpen(r);return}menu.style.display='flex';mb.style.display='none'}
+function startPick(){if(pk0||!U)return;pk0=true;var p={};try{p=JSON.parse(localStorage.getItem('ya_prof')||'{}')||{}}catch(e){}menu.style.display='none';mb.style.display='block';U.SendMessage('Yaaya','WebStart','pick|'+(p.n||'')+'|'+(PKK||p.ch||'')+'|'+(p.a||''));cv.focus()}
+window.yaPicked=function(s){var q=String(s).split('|');if(roomOn){try{RF.contentWindow.yaPickDone(q[0],q[1]||'')}catch(e){}if(U)U.SendMessage('Yaaya','WebMenu','');roomMode(roomLast||'full');return}try{sessionStorage.setItem('ya_pick',JSON.stringify({k:q[0],a:q[1]||'',t:Date.now()}))}catch(e){}location.href='room.html'+(PR?'?r='+PR:'')};
+window.yaShowMenu=function(){if(!HOST)showMenu()};var rdy=false,tl=false;window.yaReady=function(){if(!rdy){rdy=true;if(!HOST)showMenu()}};window.yaTitle=function(){tl=true};
+/* ---------- المغامرة: الصعوبة، التكملة من آخر مهمة، وخط السير ---------- */
+var advp=document.getElementById('advp'),PATH=document.getElementById('path'),DN=['سهل','متوسط','صعب'],pathT=0;
+function advGet(){try{return JSON.parse(localStorage.getItem('ya_adv')||'null')}catch(e){return null}}
+function advShow(on){advp.hidden=!on;document.querySelector('#menu .modes').style.display=on?'none':'';var b=document.getElementById('advC'),a=advGet();if(on&&a&&a.l&&a.s<a.l.length){b.hidden=false;b.textContent='▶ كمّل من المهمة '+(a.s+1)+' من '+a.l.length+' — '+(a.n||'')+' ('+DN[a.d]+')'}else b.hidden=true}
+Array.prototype.forEach.call(advp.querySelectorAll('.ad button'),function(b){b.addEventListener('click',function(){var d=b.getAttribute('data-d');try{localStorage.removeItem('ya_adv')}catch(e){}advShow(false);if(U)U.SendMessage('Yaaya','WebAdvSet','new|'+d);start('adv')})});
+document.getElementById('advC').addEventListener('click',function(){var a=advGet();if(!a||!U)return;advShow(false);menu.style.display='none';mb.style.display='block';U.SendMessage('Yaaya','WebAdvSet',['cont',a.d,a.s,a.k,a.l.join(',')].join('|'));cv.focus()});
+document.getElementById('advB').addEventListener('click',function(){advShow(false)});
+function pathHide(){PATH.hidden=true;clearTimeout(pathT)}
+PATH.addEventListener('click',pathHide);
+window.yaPath=function(s){var q=String(s).split('|'),st=q[0],d=+q[1]||0,i=+q[2]||0,k=q[3],l=(q[4]||'').split(',').filter(Boolean),nm=(q[5]||'').split(','),n=l.length;
+if(st==='champ'){try{localStorage.removeItem('ya_adv')}catch(e){}}else{try{localStorage.setItem('ya_adv',JSON.stringify({d:d,s:i,k:k,l:l,n:nm[i]||''}))}catch(e){}}
+var t=PATH.querySelector('.pt'),m=PATH.querySelector('.pm'),g=PATH.querySelector('.pg');g.textContent='';
+l.forEach(function(c,j){var e=document.createElement('div');e.className='nd'+(j<i||st==='champ'?' dn':j===i?' cu':'')+(j===n-1?' bs':'');e.style.backgroundImage='url(ch/'+c+'.webp)';var b=document.createElement('b');b.textContent=j===n-1?'يعيا':String(j+1);e.appendChild(b);g.appendChild(e)});
+if(st==='champ'){t.textContent='🏆 هزمت يعيا!';m.textContent='أنت بطل المغامرة ('+DN[d]+') — جرّب الصعوبة اللي بعدها'}
+else{var last=i===n-1;t.textContent=last?'المهمة الأخيرة: يعيا 👑':'المهمة '+(i+1)+' من '+n;
+var hint=d===0?'لكمة ورفسة بس':d===2?'يستخدم كل شي':i>=8?'صار يمسك ويقضي':'يستخدم الخاصة';
+m.textContent=(st==='lost'?'خسرت؟ عادي — نعيد نفس المهمة. ':st==='win'?'فزت! ✔ ':st==='start'?'المغامرة بدأت — ':'')+'المستوى: '+DN[d]+' · '+(last?'آخر واحد… اهزمه وتصير البطل':'خصمك: '+(nm[i]||'')+' ('+hint+')')}
+PATH.hidden=false;clearTimeout(pathT);pathT=setTimeout(pathHide,st==='champ'?7000:3800)};
+function start(m){var n=(nm.value||'').trim().slice(0,14);try{localStorage.setItem('ya_name',n)}catch(e){}nm.blur();menu.style.display='none';mb.style.display='block';if(U)U.SendMessage('Yaaya','WebStart',m+'|'+n);cv.focus()}
+Array.prototype.forEach.call(document.querySelectorAll('.modes button[data-m]'),function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-m');if(m==='adv'){advShow(true);return}start(m)})});
+mb.addEventListener('click',function(){if(roomOn){roomMode('full');return}if(PICK){location.href='room.html'+(PR?'?r='+PR:'');return}if(U)U.SendMessage('Yaaya','WebMenu','');showMenu()});
+cv.addEventListener('pointerdown',function(){cv.focus()});
+window.YA_PV={"1481f4d278be4183":"c439b207b3","166a982a0b5b164b":"6cee4c9ccb","198ef220f26b6401":"dc70f9eed1","1b2939c2939e5d33":"c00322a46e","421f33643d78ed9d":"11358a36ad","43d5cef0d2e71151":"6c1f5fc0e7","4667b2394275ca94":"8bd9c05580","46e21a947f299ecd":"2d9e77eaa0","47967e6317a9185e":"3a80ae33b1","4834f734a21a486d":"a667cefc0d","52dee952f4c82603":"f81c2cb131","52f78e94651ceecd":"8176eb5841","542425b4649962ed":"e43d6f79d6","5ac201010fd6f3cc":"e4d254106e","5dff2a76f6eadb9f":"5215370663","61fc4c39dd490594":"aa8a152332","623dd8373ad334ea":"2f931b758b","6a6c38da0f8672bb":"514f817468","6dc4caa67a82284f":"63894a0cc9","71613f4b51254256":"bdbeb67c5f","78ffb30e3e4b9cc7":"129d2ccb79","88cb7fff3a3a26a2":"b16736bb6b","944b3765da1b5b08":"3d4c11cc2f","a61dd235ae262158":"1b83763165","a8067b7b4605a606":"79f7194e3f","afa81c6f3f3bf112":"a78f60cc69","b7b8a26e5b86e527":"ff4f79f51b","cfc299850c8d6fa8":"1a3d5a4fa4","de1e374d1ee2d460":"2cb478638c","ea2d38ed3890fc00":"7bd41fb52d","ed16493dffe5a650":"9486e36b72"};
+createUnityInstance(cv,{dataUrl:YA_CDN+"Build/web.data?v=75d73cfe4b",frameworkUrl:YA_CDN+"Build/web.framework.js?v=afa79c617e",codeUrl:YA_CDN+"Build/web.wasm?v=4abaf6403a",streamingAssetsUrl:YA_CDN+"StreamingAssets",companyName:"Yaaya",productName:"Yaaya",productVersion:"1.1",cacheControl:function(u){return /[?&]v=[0-9a-f]{6,}/.test(u)?"immutable":"no-store"},matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2)},
+function(p){bar(p*.75)}).then(function(u){U=u;
+/* بعد تشغيل Unity: اللعبة تنزّل الشخصيات المشفّرة وتفكها (yaBoot من ٠ إلى ١)، وما نخفي شاشة التحميل إلا بعدها */
+var seen=false,done=false,ready=function(){if(done)return;done=true;window.yaU=u;port=!port;portCalc();if(HOST){u.SendMessage('Yaaya','NetMode','1');if(window.yaHostReady)window.yaHostReady(u)}if(PICK)setTimeout(startPick,300);else if(RQ&&!HOST&&!roomOn){var r0=RQ;RQ='';rdy=true;roomOpen(r0)}sendSafe();var hide=function(){document.getElementById('ld').style.display='none'};if(window.yaIntroDone)hide();else window.yaAfterIntro=hide;setTimeout(function(){if(!rdy&&!tl&&!HOST){rdy=true;showMenu()}},30000)};
+window.yaBoot=function(p){seen=true;bar(.75+.25*Math.min(1,p));var h=document.getElementById('ldh');if(h)h.textContent='نجهّز الشخصيات والحلبات…';if(p>=1)ready()};
+setTimeout(function(){if(!seen&&!window.yaIsBlocked)ready()},60000)}).catch(function(e){document.getElementById('pc').textContent='تعذر التشغيل: '+e});
+function bar(p){if(window.yaIsBlocked)return;document.getElementById('fill').style.width=(p*100)+'%';document.getElementById('pc').textContent=Math.round(p*100)+'%'}
+window.yaBlocked=function(){window.yaIsBlocked=true;document.getElementById('ld').style.display='';var c=document.getElementById('pc');c.textContent='هذي نسخة غير رسمية من يعيا — العب على الرابط الرسمي';c.style.fontSize='18px';document.getElementById('fill').style.width='0'};
+</script></body></html>
